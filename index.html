@@ -143,28 +143,52 @@
 <body>
 
     <div id="canvas-container"></div>
-<div id="merry-christmas-title">MERRY CHRISTMAS</div>
+<div id="christmas-footer">
+  <span class="santa-cute">🎅</span>
+  <span class="merry-text">MERRY CHRISTMAS</span>
+  <span class="santa-cute">🎄</span>
+</div>
+
 <style>
-  #merry-christmas-title {
+  #christmas-footer {
     position: fixed;
-    top: 30px;
+    bottom: 22px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 5;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .merry-text {
     font-family: 'Georgia', 'Times New Roman', serif;
     font-style: italic;
     font-weight: bold;
-    font-size: clamp(24px, 5vw, 48px);
+    font-size: clamp(20px, 5vw, 42px);
     color: #ffd700;
-    letter-spacing: 3px;
-    white-space: nowrap;
-    pointer-events: none;
+    letter-spacing: 2px;
     text-shadow: 0 0 8px #ff4500, 0 0 18px #ff8c00, 0 0 30px #ffd700;
-    animation: glowTitle 2s ease-in-out infinite alternate;
+    animation: glowTitle 1.8s ease-in-out infinite alternate;
   }
+
+  .santa-cute {
+    font-size: clamp(28px, 6vw, 48px);
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+    animation: santaDance 1.2s ease-in-out infinite;
+  }
+
   @keyframes glowTitle {
     from { text-shadow: 0 0 6px #ff4500, 0 0 14px #ff8c00; }
     to { text-shadow: 0 0 12px #ff4500, 0 0 25px #ffa500, 0 0 40px #ffff00; }
+  }
+
+  @keyframes santaDance {
+    0%, 100% { transform: translateY(0) rotate(-8deg) scale(1); }
+    50% { transform: translateY(-8px) rotate(8deg) scale(1.12); }
   }
 </style>
 
