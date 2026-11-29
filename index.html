@@ -149,9 +149,46 @@
   <span class="santa-cute">🎄</span>
 </div>
 <audio id="bg-music" src="nhac.mp3.mp3" loop preload="auto"></audio>
-<button id="music-toggle" onclick="toggleMusic()">🔇 Bật Nhạc</button>
+
+<div id="gift-overlay" onclick="openGift()">
+  <div class="gift-box">🎁</div>
+  <div class="gift-text">Chạm để mở quà Giáng Sinh ✨</div>
+</div>
+
+<button id="music-toggle" onclick="toggleMusic()">🔊 Đang Phát</button>
 
 <style>
+  #gift-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(5, 5, 16, 0.92);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.6s ease;
+  }
+  .gift-box {
+    font-size: 80px;
+    animation: bounceGift 1.2s infinite ease-in-out;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+  }
+  .gift-text {
+    margin-top: 18px;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 0 0 10px #ff8c00;
+    letter-spacing: 1px;
+  }
+  @keyframes bounceGift {
+    0%, 100% { transform: scale(1) rotate(-5deg); }
+    50% { transform: scale(1.15) rotate(5deg); }
+  }
   #music-toggle {
     position: fixed;
     top: 15px;
@@ -166,14 +203,32 @@
     font-weight: bold;
     cursor: pointer;
     backdrop-filter: blur(4px);
-    box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
   }
 </style>
 
 <script>
   const bgMusic = document.getElementById('bg-music');
   const musicBtn = document.getElementById('music-toggle');
+  const giftOverlay = document.getElementById('gift-overlay');
   let isPlaying = false;
+
+  // Thử tự động phát ngay lập tức (chạy được trên một số trình duyệt máy tính)
+  window.addEventListener('load', () => {
+    bgMusic.play().then(() => {
+      isPlaying = true;
+      musicBtn.innerHTML = '🔊 Đang Phát';
+    }).catch(() => {});
+  });
+
+  // Khi người nhận chạm mở hộp quà -> ẩn màn hình chờ và bật nhạc 100%
+  function openGift() {
+    bgMusic.play().then(() => {
+      isPlaying = true;
+      musicBtn.innerHTML = '🔊 Đang Phát';
+    }).catch(() => {});
+    giftOverlay.style.opacity = '0';
+    setTimeout(() => { giftOverlay.style.display = 'none'; }, 600);
+  }
 
   function toggleMusic() {
     if (isPlaying) {
@@ -186,16 +241,6 @@
       isPlaying = true;
     }
   }
-
-  document.body.addEventListener('click', function autoPlayOnce() {
-    if (!isPlaying) {
-      bgMusic.play().then(() => {
-        isPlaying = true;
-        musicBtn.innerHTML = '🔊 Đang Phát';
-      }).catch(() => {});
-    }
-    document.body.removeEventListener('click', autoPlayOnce);
-  }, { once: true });
 </script>
 
 <style>
