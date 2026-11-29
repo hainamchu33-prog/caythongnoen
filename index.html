@@ -143,6 +143,30 @@
 <body>
 
     <div id="canvas-container"></div>
+<div id="merry-christmas-title">MERRY CHRISTMAS</div>
+<style>
+  #merry-christmas-title {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: bold;
+    font-size: clamp(24px, 5vw, 48px);
+    color: #ffd700;
+    letter-spacing: 3px;
+    white-space: nowrap;
+    pointer-events: none;
+    text-shadow: 0 0 8px #ff4500, 0 0 18px #ff8c00, 0 0 30px #ffd700;
+    animation: glowTitle 2s ease-in-out infinite alternate;
+  }
+  @keyframes glowTitle {
+    from { text-shadow: 0 0 6px #ff4500, 0 0 14px #ff8c00; }
+    to { text-shadow: 0 0 12px #ff4500, 0 0 25px #ffa500, 0 0 40px #ffff00; }
+  }
+</style>
 
     <div id="ui-overlay">
         <div class="panel">
