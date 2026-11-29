@@ -310,32 +310,10 @@
         const btnClear = document.getElementById('btn-clear');
 
         function createDefaultPhotoTexture(index) {
-            const canvas = document.createElement('canvas');
-            canvas.width = 512; canvas.height = 512;
-            const ctx = canvas.getContext('2d');
-            
-            const grads = [
-                ['#ff7e5f', '#feb47b'],
-                ['#6a11cb', '#2575fc'],
-                ['#11998e', '#38ef7d'],
-                ['#fc4a1a', '#f7b733']
-            ];
-            const g = ctx.createLinearGradient(0, 0, 512, 512);
-            g.addColorStop(0, grads[index % 4][0]);
-            g.addColorStop(1, grads[index % 4][1]);
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, 512, 512);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 42px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText(`Ảnh Kỷ Niệm #${index + 1}`, 256, 240);
-            ctx.font = '24px sans-serif';
-            ctx.fillText('Nhấn "Thêm Nhiều Ảnh"', 256, 295);
-
-            return new THREE.CanvasTexture(canvas);
-        }
-
+    const files = ['1.png', '2.png', '3.png', '4.png'];
+    const loader = new THREE.TextureLoader();
+    return loader.load(files[index % files.length]);
+}
         function rebuildPhotoCards() {
             photoCards.forEach(card => mainGroup.remove(card));
             photoCards = [];
