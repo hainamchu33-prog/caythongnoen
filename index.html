@@ -148,6 +148,55 @@
   <span class="merry-text">MERRY CHRISTMAS</span>
   <span class="santa-cute">🎄</span>
 </div>
+<audio id="bg-music" src="nhac.mp3.mp3" loop preload="auto"></audio>
+<button id="music-toggle" onclick="toggleMusic()">🔇 Bật Nhạc</button>
+
+<style>
+  #music-toggle {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 9999;
+    background: rgba(255, 215, 0, 0.25);
+    color: #ffd700;
+    border: 1.5px solid #ffd700;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+  }
+</style>
+
+<script>
+  const bgMusic = document.getElementById('bg-music');
+  const musicBtn = document.getElementById('music-toggle');
+  let isPlaying = false;
+
+  function toggleMusic() {
+    if (isPlaying) {
+      bgMusic.pause();
+      musicBtn.innerHTML = '🔇 Bật Nhạc';
+      isPlaying = false;
+    } else {
+      bgMusic.play();
+      musicBtn.innerHTML = '🔊 Đang Phát';
+      isPlaying = true;
+    }
+  }
+
+  document.body.addEventListener('click', function autoPlayOnce() {
+    if (!isPlaying) {
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicBtn.innerHTML = '🔊 Đang Phát';
+      }).catch(() => {});
+    }
+    document.body.removeEventListener('click', autoPlayOnce);
+  }, { once: true });
+</script>
 
 <style>
   #christmas-footer {
